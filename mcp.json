@@ -3,7 +3,7 @@
   "mcpServers": {
     "ratezip-rates": {
       "type": "streamable-http",
-      "url": "https://mcp.ratezip.com/mcp"
+      "url": "https://mcp.ratezip.com/mcp/grok-marketplace"
     }
   }
 }

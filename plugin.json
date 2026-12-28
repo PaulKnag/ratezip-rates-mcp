@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ratezip-rates",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Ten read-only tools for source-attributed US savings, CD, mortgage and HELOC rate research, weekly deposit rate watch comparisons, home equity payment illustrations, and auto insurance state benchmarks, carrier standing lookups, and quote comparisons.",
   "author": {
     "name": "Peklava LLC (RateZip)",

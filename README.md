@@ -1,8 +1,8 @@
 # RateZip Bank Deposit, Mortgage, and Auto Insurance Research
 
-Open-source plugin package for RateZip's ten-tool rate-research, benchmark, and calculation connector, including the Grok Bot marketplace submission. Package version **1.2.0**.
+Open-source plugin package for RateZip's ten-tool rate-research, benchmark, and calculation connector, including the Grok Bot marketplace submission. Package version **1.2.1**.
 
-**MCP endpoint:** `https://mcp.ratezip.com/mcp`  
+**Grok Bot endpoint:** `https://mcp.ratezip.com/mcp/grok-marketplace`<br>
 **Transport:** Streamable HTTP  
 **Authentication:** none; no RateZip account or API key required  
 **Publisher:** Peklava LLC d/b/a RateZip  
@@ -20,7 +20,16 @@ This repository's root is an [Agent Plugin](https://agent-plugins.org/):
 
 Use the repository root in clients that support Agent Plugins. [Cursor documents support for this format](https://cursor.com/docs/reference/plugins). In a client that accepts a remote MCP connector, enter the endpoint above and select Streamable HTTP with no authentication. No local server, install script, executable hook, or credential is bundled.
 
-This ten-tool package uses `/mcp`. The separate `/mcp/grok` route exposes additional lender/partner integrations and is not the endpoint configured by this package. Marketplace reviewers should use the endpoint in `mcp.json` (`https://mcp.ratezip.com/mcp`) for this ten-tool read-only submission.
+## Connect directly in Grok Bot
+
+1. In the Grok Bot desktop app, open **Connect apps** and choose **Add a custom connector** if your workspace allows custom connectors.
+2. Name it **RateZip**, choose **Remote HTTPS** and enter the server URL `https://mcp.ratezip.com/mcp/grok-marketplace`.
+3. Leave the optional credentials blank and select **Add plugin**.
+4. Try the home equity example below. For $100,000 at 8% over 120 months with zero fees, the monthly principal and interest should be **$1,213.28**.
+
+[See Grok Bot's connector instructions](https://docs.grok.com/grok-bot/computer-and-apps).
+
+For marketplace review, use the dedicated endpoint in [mcp.json](mcp.json). It exposes exactly the ten tools listed below. Other RateZip endpoints and the general service registry entry in [server.json](server.json) have separate tool catalogs.
 
 ## Ten read-only tools
 
