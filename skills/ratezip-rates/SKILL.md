@@ -10,7 +10,7 @@ pages, FDIC national averages, audited state insurance department (`.gov`)
 benchmark tables, verified carrier financial-strength records, and deterministic
 payment/quote calculations. Use it for factual comparisons only.
 
-This package connects to `https://mcp.ratezip.com/mcp` and covers all ten
+This package connects to `https://mcp.ratezip.com/mcp/grok-marketplace` and covers all ten
 read-only tools below. It does not provide lender or insurer inquiries, binding
 quotes, or application submission.
 
