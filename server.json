@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.ratezip/rates",
   "title": "RateZip Bank Deposit and Mortgage Rates",
-  "description": "Live US savings, CD, mortgage & HELOC rates with source + timestamp on every figure.",
-  "version": "1.0.0",
+  "description": "Savings, CD, mortgage, HELOC, reverse & auto insurance rates + eligible live offer links.",
+  "version": "1.3.0",
   "websiteUrl": "https://www.ratezip.com",
   "remotes": [
     {

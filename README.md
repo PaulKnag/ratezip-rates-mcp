@@ -1,12 +1,54 @@
 # RateZip Bank Deposit, Mortgage, and Auto Insurance Research
 
-Open-source plugin package for RateZip's ten-tool rate-research, benchmark, and calculation connector, including the Grok Bot marketplace submission. Package version **1.2.1**.
+[![RateZip MCP connector](https://glama.ai/mcp/connectors/com.ratezip/rates/badges/score.svg)](https://glama.ai/mcp/connectors/com.ratezip/rates)
 
-**Grok Bot endpoint:** `https://mcp.ratezip.com/mcp/grok-marketplace`<br>
+Open-source companion & plugin package for RateZip's hosted Model Context Protocol (MCP) server (`com.ratezip/rates`), including the ten-tool Grok Bot marketplace submission (package version **1.2.1**) and the canonical twelve-tool public server (`https://mcp.ratezip.com/mcp`, server **1.3.0**).
+
+**Canonical public endpoint (12 tools):** `https://mcp.ratezip.com/mcp`  
+**Grok Bot marketplace endpoint (10 tools):** `https://mcp.ratezip.com/mcp/grok-marketplace`  
 **Transport:** Streamable HTTP  
-**Authentication:** none; no RateZip account or API key required  
-**Publisher:** Peklava LLC d/b/a RateZip  
+**Authentication:** none; no RateZip account or API key required (zero PII)  
+**Publisher:** Peklava LLC d/b/a RateZip (NMLS ID 1592292)  
 **Package license:** [MIT](LICENSE)
+
+## One-Click Connect (`https://mcp.ratezip.com/mcp`)
+
+- **Claude:** [Add from Claude Connectors Directory](https://claude.ai/directory/connectors/ratezip-bank-deposit-and-mortgage-rates)
+- **ChatGPT:** [Add from ChatGPT App Directory](https://chatgpt.com/plugins/plugin_asdk_app_6a79013a1fb4819182b4358e06dba242)
+- **Cursor:** [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ratezip-rates&config=eyJ1cmwiOiJodHRwczovL21jcC5yYXRlemlwLmNvbS9tY3AifQ==)
+- **VS Code:** [Add to VS Code](vscode:mcp/install?%7B%22name%22%3A%22ratezip-rates%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fmcp.ratezip.com%2Fmcp%22%7D)
+- **Claude Code CLI:** `claude mcp add --transport http ratezip-rates https://mcp.ratezip.com/mcp`
+- **Google Antigravity:** `agy plugin install https://github.com/Peklava-LLC/ratezip-antigravity-plugin`
+- **Microsoft Copilot & Grok:** [Copilot Guide](https://mcp.ratezip.com/copilot) · [Grok Guide](https://mcp.ratezip.com/grok)
+
+### OpenAI Responses API (5 lines, no auth)
+
+```python
+from openai import OpenAI
+
+resp = OpenAI().responses.create(
+    model="gpt-5",
+    tools=[{
+        "type": "mcp",
+        "server_label": "ratezip_rates",
+        "server_url": "https://mcp.ratezip.com/mcp",
+        "require_approval": "never",
+    }],
+    input="Compare today's live HELOC rates (with Fed Prime) and 12-month CD rates for $50,000, with sources and timestamps.",
+)
+```
+
+### Why Ground Financial Prompts with MCP?
+
+In RateZip's live weekly [AI Rate Accuracy Benchmark](https://www.ratezip.com/data/ai-rate-accuracy) (8 weeks tracked, 1,485+ scored answers, updated December 30, 2026):
+
+| Mode | Exact / Close Rate | Material Error Rate | Avg Dollar Error (Auto/Home) |
+|---|---|---|---|
+| **Model Memory (No Web)** | 4% to 28% | 16% to 20% | $603 to $3,180 |
+| **Default Web Search** | 52% to 56% | 12% to 28% | $1,384 to $5,512 |
+| **With RateZip MCP (`mcp.ratezip.com/mcp`)** | **100% (17/17)** | **0%** | **$0.00 (0 bps)** |
+
+The canonical `/mcp` endpoint serves all ten research tools listed below plus `get_reverse_mortgage_rates` (daily U.S. Treasury 10-Yr/1-Yr CMT, NY Fed 30-Day SOFR, observed FHA HECM & proprietary jumbo quotes, and 2026/2027 FHA caps) and `match_live_offers` (zero-PII, 38-state NMLS #1592292 live comparison links). `get_mortgage_rates(loan_type="HELOC")` also returns the official Federal Reserve H.15 Bank Prime Loan Rate (`DPRIME`) alongside multi-lender HELOC observations.
 
 The [November 22, 2026 coverage update](docs/rate-watch-2026-11-22.md) lists the rates, account terms, and date of the weekly deposit comparison served by `get_rate_watch_report`.
 
